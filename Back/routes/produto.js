@@ -35,6 +35,15 @@ router.post("/", cors(), bodyParserJSON, async function (request, response) {
   response.json(produto);
 });
 
+router.post(
+  "/upload",
+  cors(),
+  bodyParserJSON,
+  async function (request, response) {
+    let dadosBody = request.body;
+  },
+);
+
 router.put("/:id", cors(), bodyParserJSON, async function (request, response) {
   let dadosBody = request.body;
 

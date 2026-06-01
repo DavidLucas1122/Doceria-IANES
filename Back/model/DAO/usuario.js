@@ -85,7 +85,18 @@ const getSelectByEmail = async function (email) {
   }
 };
 
-const loginUser = async function () {};
+const loginUser = async function (usuario) {
+  try {
+    let sql = `select * from tbl_usuario where email = '${usuario.email}' and senha = '${usuario.senha}'`;
+
+    let result = await db.raw(sql);
+
+    if (result[0].length > 0) return result[0];
+    else return false;
+  } catch (error) {
+    return false;
+  }
+};
 
 module.exports = {
   getSelectAllUsers,
@@ -95,4 +106,5 @@ module.exports = {
   deleteUser,
   getSelectLastIdUser,
   getSelectByEmail,
+  loginUser,
 };

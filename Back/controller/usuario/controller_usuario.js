@@ -77,6 +77,7 @@ const inserirUsuario = async function (usuario, contentType) {
             // prettier-ignore
             MESSAGE.HEADER.status_code = MESSAGE.SUCCESS_CREATED_ITEM.status_code;
             MESSAGE.HEADER.MESSAGE = MESSAGE.SUCCESS_CREATED_ITEM.message;
+            delete usuario.senha;
             MESSAGE.HEADER.response.users = usuario;
 
             return MESSAGE.HEADER;
@@ -88,6 +89,33 @@ const inserirUsuario = async function (usuario, contentType) {
         }
       } else {
         return validarDados;
+      }
+    } else {
+      return MESSAGE.ERROR_CONTENT_TYPE;
+    }
+  } catch (error) {
+    console.log(error);
+    return MESSAGE.ERROR_INTERNAL_SERVER_CONTROLLER;
+  }
+};
+
+const loginUsuario = async function (usuario, contentType) {
+  let MESSAGE = JSON.parse(JSON.stringify(MESSAGE_DEFAULT));
+
+  try {
+    if (String(contentType).toUpperCase() == "APPLICATION/JSON") {
+      let result = await usuarioDAO.loginUser(usuario);
+
+      if (result) {
+        MESSAGE.HEADER.status = MESSAGE.SUCCESS_LOGIN.status;
+        MESSAGE.HEADER.status_code = MESSAGE.SUCCESS_LOGIN.status_code;
+        MESSAGE.HEADER.MESSAGE = MESSAGE.SUCCESS_LOGIN.message;
+        delete usuario.senha;
+        MESSAGE.HEADER.response.users = result;
+
+        return MESSAGE.HEADER;
+      } else {
+        return MESSAGE.ERROR_INVALID_LOGIN;
       }
     } else {
       return MESSAGE.ERROR_CONTENT_TYPE;
@@ -118,6 +146,7 @@ const atualizarUsuario = async function (usuario, id, contentType) {
             // prettier-ignore
             MESSAGE.HEADER.status_code = MESSAGE.SUCCESS_UPDATED_ITEM.status_code;
             MESSAGE.HEADER.MESSAGE = MESSAGE.SUCCESS_UPDATED_ITEM.message;
+            delete usuario.senha;
             MESSAGE.HEADER.response.users = usuario;
 
             return MESSAGE.HEADER;
@@ -208,6 +237,7 @@ module.exports = {
   listarUsarios,
   buscarUsuarioId,
   inserirUsuario,
+  loginUsuario,
   atualizarUsuario,
   excluirUsuario,
 };

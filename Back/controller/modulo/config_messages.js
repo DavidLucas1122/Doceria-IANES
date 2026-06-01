@@ -66,6 +66,11 @@ const SUCCESS_DELETED_ITEM = {
   status_code: 200,
   message: "Requisição bem sucedida, objeto excluído com sucesso !!!",
 };
+const SUCCESS_LOGIN = {
+  status: true,
+  status_code: 200,
+  message: "Login realizado com sucesso !!!",
+};
 
 module.exports = {
   HEADER,
@@ -73,6 +78,7 @@ module.exports = {
   SUCCESS_CREATED_ITEM,
   SUCCESS_UPDATED_ITEM,
   SUCCESS_DELETED_ITEM,
+  SUCCESS_LOGIN,
   ERROR_NOT_FOUND,
   ERROR_INTERNAL_SERVER_CONTROLLER,
   ERROR_INTERNAL_SERVER_MODEL,

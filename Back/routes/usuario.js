@@ -32,6 +32,21 @@ router.post("/", cors(), bodyParserJSON, async function (request, response) {
   response.json(usuario);
 });
 
+router.post(
+  "/login",
+  cors(),
+  bodyParserJSON,
+  async function (request, response) {
+    let dadosBody = request.body;
+
+    let contentType = request.headers["content-type"];
+
+    let usuario = await controllerUsuario.loginUsuario(dadosBody, contentType);
+    response.status(usuario.status_code);
+    response.json(usuario);
+  },
+);
+
 router.put("/:id", cors(), bodyParserJSON, async function (request, response) {
   let dadosBody = request.body;
 
